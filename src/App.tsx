@@ -541,8 +541,8 @@ export function App() {
                   onClick={() => {
                     if (collectionOpen && query.tab === tab) return;
                     savedScroll.current = null;
-                    setDraft("");
-                    commit({ tab, q: "", admitted: "", project: "" });
+                    setMobileDetailsOpen(false);
+                    commit({ tab, q: draft, project: "" });
                   }}
                 >
                   {label}

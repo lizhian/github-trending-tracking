@@ -173,6 +173,9 @@ export function MobileProjectList({
             onChange={(event) => onLanguageChange(event.target.value)}
           >
             <option value="">全部语言</option>
+            {language && !languages.includes(language) && (
+              <option value={language}>{language}</option>
+            )}
             {languages.map((lang) => (
               <option key={lang} value={lang}>
                 {lang}

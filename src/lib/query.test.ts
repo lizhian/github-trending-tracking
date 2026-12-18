@@ -9,6 +9,8 @@ import {
 } from "./format.ts";
 import { fitTagCount } from "./tagFit.ts";
 import {
+  ADMISSION_OPTIONS,
+  admissionFilterFor,
   applyLanguageFilter,
   applyTagFilter,
   filterProjects,
@@ -71,6 +73,13 @@ function makeProject(overrides: Partial<Project> = {}): Project {
     ...overrides,
   };
 }
+
+test("admission options group shorter durations before longer ones", () => {
+  assert.deepEqual(
+    ADMISSION_OPTIONS.map((value) => admissionFilterFor(value)?.label),
+    ["<1天", "<3天", "<7天", ">1天", ">3天", ">7天"],
+  );
+});
 
 test("parseSearchQuery composes language tokens and keywords", () => {
   assert.deepEqual(parseSearchQuery("language:Rust agent mcp"), {
